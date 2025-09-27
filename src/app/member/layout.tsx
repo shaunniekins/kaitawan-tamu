@@ -1,5 +1,6 @@
 "use client";
 
+import ClientRedirect from "@/components/member/ClientRedirect";
 import { usePathname, useRouter } from "next/navigation";
 import {
   MdOutlineAdd,
@@ -12,8 +13,6 @@ import { GrTransaction } from "react-icons/gr";
 import { useEffect, useState } from "react";
 import { FaComments } from "react-icons/fa";
 import ExploreHeader from "@/components/member/headers/ExploreHeader";
-import { Button } from "@nextui-org/react";
-import { RiRobot2Line } from "react-icons/ri";
 
 interface NavigationItem {
   path: string;
@@ -54,25 +53,7 @@ const navigationItems: NavigationItem[] = [
   },
 ];
 
-// // Function to check if the current pathname matches any base path with an additional segment
-// const shouldHideBottomBar = (pathname: string, isLargeScreen: boolean) => {
-//   // Directly return true if the current pathname is exactly "/member/sell" and screen size is less than lg
-//   if (pathname === "/member/sell" && !isLargeScreen) {
-//     return true;
-//   }
-
-//   if (pathname === "/member/chat" && !isLargeScreen) {
-//     return true;
-//   }
-
-//   // Check if pathname matches "/basepath/anySegment"
-//   return navigationItems.some(({ path }) => {
-//     const regex = new RegExp(`^${path}/[^/]+$`);
-//     return regex.test(pathname);
-//   });
-// };
-
-export default function DashboardLayout({
+export default function MemberLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -95,60 +76,57 @@ export default function DashboardLayout({
     };
   }, []);
 
-  // Hide the component if the current route matches the specified pattern and screen size is less than lg
-  // if (shouldHideBottomBar(pathname, isLargeScreen)) {
-  //   return null;
-  // }
-
   return (
-    <section className="h-[100svh] w-screen flex flex-col overflow-hidden">
-      {isLargeScreen && (
-        <div className="h-10 w-full">
-          {WebNavBar(navigationItems, pathname, setIsLoading, router)}
-        </div>
-      )}
+    <ClientRedirect>
+      <section className="h-[100svh] w-screen flex flex-col overflow-hidden">
+        {isLargeScreen && (
+          <div className="h-10 w-full">
+            {WebNavBar(navigationItems, pathname, setIsLoading, router)}
+          </div>
+        )}
 
-      <div
-        className={`flex-1 flex flex-col ${
-          isLargeScreen && "max-w-4xl mx-auto"
-        } w-full relative overflow-hidden`}
-      >
         <div
-          className={`${
-            (isLargeScreen ||
-              pathname === "/member/account" ||
-              pathname === "/member/sell" ||
-              pathname === "/member/chat") &&
-            "hidden"
-          }`}
+          className={`flex-1 flex flex-col ${
+            isLargeScreen && "max-w-4xl mx-auto"
+          } w-full relative overflow-hidden`}
         >
-          <ExploreHeader />
+          <div
+            className={`${
+              (isLargeScreen ||
+                pathname === "/member/account" ||
+                pathname === "/member/sell" ||
+                pathname === "/member/chat") &&
+              "hidden"
+            }`}
+          >
+            <ExploreHeader />
+          </div>
+
+          <div className="flex-1 overflow-hidden">{children}</div>
         </div>
 
-        <div className="flex-1 overflow-hidden">{children}</div>
-      </div>
+        {!isLargeScreen && (
+          <div
+            className={`${
+              (pathname === "/member/sell" ||
+                pathname.startsWith("/member/explore/") ||
+                pathname === "/member/chat") &&
+              "hidden"
+            } h-16 w-full z-50 shadow-lg bg-white`}
+          >
+            {MobileNavBar(navigationItems, pathname, setIsLoading, router)}
+          </div>
+        )}
 
-      {!isLargeScreen && (
-        <div
+        <footer
           className={`${
-            (pathname === "/member/sell" ||
-              pathname.startsWith("/member/explore/") ||
-              pathname === "/member/chat") &&
-            "hidden"
-          } h-16 w-full z-50 shadow-lg bg-white`}
+            pathname === "/member/chat" ? "hidden" : "hidden lg:block"
+          } w-full text-center text-xs py-2 bg-[#008B47] text-white`}
         >
-          {MobileNavBar(navigationItems, pathname, setIsLoading, router)}
-        </div>
-      )}
-
-      <footer
-        className={`${
-          pathname === "/member/chat" ? "hidden" : "hidden lg:block"
-        } w-full text-center text-xs py-2 bg-[#008B47] text-white`}
-      >
-        All rights reserved to Kaitawan Tamu ({new Date().getFullYear()})
-      </footer>
-    </section>
+          All rights reserved to Kaitawan Tamu ({new Date().getFullYear()})
+        </footer>
+      </section>
+    </ClientRedirect>
   );
 }
 

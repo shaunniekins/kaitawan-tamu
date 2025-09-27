@@ -14,9 +14,12 @@ export default function TabContentClient() {
   const searchParams = useSearchParams();
   const tag = searchParams.get("tags");
 
+  // Remove trailing slash for consistent matching
+  const normalizedPath = path.endsWith("/") ? path.slice(0, -1) : path;
+
   let activeComponent;
 
-  switch (path) {
+  switch (normalizedPath) {
     case "/member/explore":
       activeComponent = <ExplorePage tagParam={tag} />;
       break;
@@ -39,7 +42,7 @@ export default function TabContentClient() {
       activeComponent = <LikesPage />;
       break;
     default:
-      activeComponent = "hey";
+      activeComponent = <div>No Page Found. Path: {path}</div>;
   }
 
   return <>{activeComponent}</>;

@@ -61,7 +61,6 @@ const ProfilePage = () => {
 
       setDisplayImage({ profile_picture });
       sePasswordInfo({ password });
-      // setTempPasswordInfo({ password });
 
       setIsLoading(false);
     }
@@ -133,14 +132,8 @@ const ProfilePage = () => {
     setDisplayImageOpen(false);
 
     const files = e.target.files;
-    // console.log("files", files);
 
     if (files && files[0]) {
-      setDisplayImage((prevState) => ({
-        ...prevState,
-        profile_picture: "",
-      }));
-
       setDisplayImage((prevState) => ({
         ...prevState,
         profile_picture: "",
@@ -171,11 +164,6 @@ const ProfilePage = () => {
             profile_picture: publicUrl,
           },
         });
-
-        setDisplayImage((prevState) => ({
-          ...prevState,
-          profile_picture: publicUrl,
-        }));
 
         setDisplayImage((prevState) => ({
           ...prevState,
@@ -217,6 +205,7 @@ const ProfilePage = () => {
 
   return (
     <>
+      {/* Password Change Modal */}
       <Modal
         backdrop="blur"
         placement="center"
@@ -344,6 +333,8 @@ const ProfilePage = () => {
           )}
         </ModalContent>
       </Modal>
+
+      {/* Terms and Conditions Modal */}
       <Modal
         backdrop="blur"
         placement="center"
@@ -410,7 +401,9 @@ const ProfilePage = () => {
           )}
         </ModalContent>
       </Modal>
-      <div className="w-full h-full flex flex-col items-center">
+
+      {/* Main Profile Content */}
+      <div className="w-full h-full flex flex-col items-center bg-gray-50">
         {isLoading && (
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
             <Spinner color="success" />
@@ -418,99 +411,192 @@ const ProfilePage = () => {
         )}
         {!isLoading && (
           <>
-            <header className="bg-[#008B47] py-2 px-2 w-full flex items-center justify-center shadow-md">
-              <div className="w-full max-w-6xl flex justify-start items-center gap-3 h-24 pt-7 pb-1">
-                <Avatar
-                  src={displayImage.profile_picture}
-                  alt="Profile"
-                  className="w-16 h-16 rounded-full object-cover cursor-pointer"
-                />
-                <div className="flex flex-col text-white truncate">
-                  <h1 className="text-3xl font-semibold font-sans truncate">
-                    {`${user?.user_metadata?.first_name || ""} ${
-                      user?.user_metadata?.last_name || ""
-                    }`.trim() || "Loading..."}
-                  </h1>
-                  <h2 className="text-xs truncate">
-                    {user?.email || "Loading..."}
-                  </h2>
+            {/* Profile Header */}
+            <div className="w-full bg-gradient-to-br from-green-600 via-green-700 to-green-800 shadow-lg">
+              <div className="w-full max-w-4xl mx-auto px-6 py-8">
+                <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
+                  <div className="relative group">
+                    <Avatar
+                      src={displayImage.profile_picture}
+                      alt="Profile"
+                      className="w-24 h-24 md:w-32 md:h-32 ring-4 ring-white/20 shadow-xl cursor-pointer transition-transform group-hover:scale-105"
+                      onClick={handleClick}
+                    />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity rounded-full flex items-center justify-center">
+                      <FaCamera className="text-white text-xl" />
+                    </div>
+                  </div>
+                  <div className="flex flex-col text-white text-center md:text-left flex-1">
+                    <h1 className="text-2xl md:text-4xl font-bold mb-2">
+                      {`${user?.user_metadata?.first_name || ""} ${
+                        user?.user_metadata?.last_name || ""
+                      }`.trim() || "Loading..."}
+                    </h1>
+                    <p className="text-green-100 text-sm md:text-base mb-4">
+                      {user?.email || "Loading..."}
+                    </p>
+                    <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                      <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-medium">
+                        Student
+                      </span>
+                      <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-medium">
+                        ASSCAT Campus
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </header>
-            <div className="w-full flex flex-col flex-grow px-2 mt-3">
-              <ul className="list-none p-0 flex flex-col gap-5">
-                <li
-                  className="flex items-center justify-between gap-2 py-2"
-                  onClick={handleClick}
-                >
-                  <div className="flex items-center gap-2">
-                    <FaCamera />
-                    <span>
-                      {!displayImage ? "Upload an Image" : "Change Photo"}
-                    </span>
-                  </div>
-                  <MdOutlineChevronRight />
-                  <input
-                    ref={fileInputRef}
-                    id="profile-picture-upload"
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageChange}
-                    className="hidden"
-                  />
-                </li>
-                <li
-                  className="flex items-center justify-between gap-2 py-2"
-                  onClick={() => setIsPasswordOpen(true)}
-                >
-                  <div className="flex items-center gap-2">
-                    <FaLock />
-                    <span>Change Password</span>
-                  </div>
-                  <MdOutlineChevronRight />
-                </li>
-                <li
-                  className="flex items-center justify-between gap-2 py-2"
-                  onClick={() => setIsTermsAndConditionsOpen(true)}
-                >
-                  <div className="flex items-center gap-2">
-                    <FaFileAlt />
-                    <span>Terms and Conditions</span>
-                  </div>
-                  <MdOutlineChevronRight />
-                </li>
-
-                <hr className="my-2 border-t border-gray-300" />
-                <li
-                  className="flex items-center justify-between gap-2 py-2"
-                  onClick={handleDeleteToggle}
-                >
-                  <div className="flex items-center gap-2">
-                    <FaTrash />
-                    <span>Delete Account</span>
-                  </div>
-                  <MdOutlineChevronRight />
-                </li>
-                <li
-                  className="flex items-center justify-between gap-2 py-2"
-                  onClick={() => {
-                    const confirmed = window.confirm(
-                      "Are you sure you want to log out?"
-                    );
-                    if (confirmed) {
-                      setIsLoading(true);
-                      onLogoutClick();
-                    }
-                  }}
-                >
-                  <div className="flex items-center gap-2">
-                    <FaSignOutAlt />
-                    <span>Logout</span>
-                  </div>
-                  <MdOutlineChevronRight />
-                </li>
-              </ul>
             </div>
+
+            {/* Profile Content */}
+            <div className="w-full max-w-4xl mx-auto px-6 py-8">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Account Settings */}
+                <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                  <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                    <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                      <FaLock className="text-green-600" />
+                      Account Settings
+                    </h2>
+                  </div>
+                  <div className="p-6">
+                    <ul className="space-y-4">
+                      <li
+                        className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors group"
+                        onClick={handleClick}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 bg-blue-100 rounded-lg group-hover:bg-blue-200 transition-colors">
+                            <FaCamera className="text-blue-600" />
+                          </div>
+                          <span className="font-medium text-gray-700">
+                            {!displayImage.profile_picture
+                              ? "Upload Profile Photo"
+                              : "Change Profile Photo"}
+                          </span>
+                        </div>
+                        <MdOutlineChevronRight className="text-gray-400 group-hover:text-gray-600" />
+                      </li>
+                      <li
+                        className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors group"
+                        onClick={() => setIsPasswordOpen(true)}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 bg-orange-100 rounded-lg group-hover:bg-orange-200 transition-colors">
+                            <FaLock className="text-orange-600" />
+                          </div>
+                          <span className="font-medium text-gray-700">
+                            Change Password
+                          </span>
+                        </div>
+                        <MdOutlineChevronRight className="text-gray-400 group-hover:text-gray-600" />
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Information & Support */}
+                <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                  <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                    <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                      <FaFileAlt className="text-green-600" />
+                      Information & Support
+                    </h2>
+                  </div>
+                  <div className="p-6">
+                    <ul className="space-y-4">
+                      <li
+                        className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors group"
+                        onClick={() => setIsTermsAndConditionsOpen(true)}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 bg-purple-100 rounded-lg group-hover:bg-purple-200 transition-colors">
+                            <FaFileAlt className="text-purple-600" />
+                          </div>
+                          <span className="font-medium text-gray-700">
+                            Terms and Conditions
+                          </span>
+                        </div>
+                        <MdOutlineChevronRight className="text-gray-400 group-hover:text-gray-600" />
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Danger Zone */}
+                <div className="lg:col-span-2">
+                  <div className="bg-white rounded-xl shadow-sm border border-red-200 overflow-hidden">
+                    <div className="px-6 py-4 border-b border-red-200 bg-red-50">
+                      <h2 className="text-lg font-semibold text-red-900 flex items-center gap-2">
+                        <FaTrash className="text-red-600" />
+                        Danger Zone
+                      </h2>
+                    </div>
+                    <div className="p-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div
+                          className="flex items-center justify-between p-4 rounded-lg border-2 border-red-200 hover:border-red-300 cursor-pointer transition-colors group bg-red-50"
+                          onClick={handleDeleteToggle}
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className="p-2 bg-red-100 rounded-lg group-hover:bg-red-200 transition-colors">
+                              <FaTrash className="text-red-600" />
+                            </div>
+                            <div>
+                              <span className="font-medium text-red-700 block">
+                                Delete Account
+                              </span>
+                              <span className="text-sm text-red-600">
+                                Permanently delete your account
+                              </span>
+                            </div>
+                          </div>
+                          <MdOutlineChevronRight className="text-red-400 group-hover:text-red-600" />
+                        </div>
+
+                        <div
+                          className="flex items-center justify-between p-4 rounded-lg border-2 border-orange-200 hover:border-orange-300 cursor-pointer transition-colors group bg-orange-50"
+                          onClick={() => {
+                            const confirmed = window.confirm(
+                              "Are you sure you want to log out?"
+                            );
+                            if (confirmed) {
+                              setIsLoading(true);
+                              onLogoutClick();
+                            }
+                          }}
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className="p-2 bg-orange-100 rounded-lg group-hover:bg-orange-200 transition-colors">
+                              <FaSignOutAlt className="text-orange-600" />
+                            </div>
+                            <div>
+                              <span className="font-medium text-orange-700 block">
+                                Logout
+                              </span>
+                              <span className="text-sm text-orange-600">
+                                Sign out of your account
+                              </span>
+                            </div>
+                          </div>
+                          <MdOutlineChevronRight className="text-orange-400 group-hover:text-orange-600" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Hidden file input */}
+            <input
+              ref={fileInputRef}
+              id="profile-picture-upload"
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              className="hidden"
+            />
           </>
         )}
       </div>

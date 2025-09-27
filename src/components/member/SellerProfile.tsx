@@ -13,7 +13,6 @@ import {
   Image,
   Spinner,
 } from "@nextui-org/react";
-import useItemInventory from "@/hooks/useItemInventory";
 import useSellerItemInventory from "@/hooks/useSellerItemInventory";
 import { MdOutlineSell } from "react-icons/md";
 import { RiAuctionLine } from "react-icons/ri";

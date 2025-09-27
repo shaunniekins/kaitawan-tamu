@@ -5,7 +5,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Remove API routes and middleware for static export
   experimental: {
     missingSuspenseWithCSRBailout: false,
   },

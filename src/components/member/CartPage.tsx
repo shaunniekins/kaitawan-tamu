@@ -338,7 +338,7 @@ const CartPage = () => {
                     *Note: This is your past transactions
                   </h6>
                 </div>
-                <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 bg-blue-200">
+                <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
                   {filteredSoldPurchases.map((item) => (
                     <div key={item.item_id} onClick={() => {}}>
                       <Card className="rounded-none shadow-none">

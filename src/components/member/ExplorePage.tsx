@@ -271,7 +271,7 @@ const ExplorePage = ({ tagParam }: ExplorePageProps) => {
                   key={item.id}
                   onClick={() => {
                     setIsLoading(true);
-                    return router.push(`explore/${item.item_id}`);
+                    return router.push(`${item.item_id}`);
                   }}
                 >
                   <Card className="rounded-md shadow-none">
